@@ -35,6 +35,7 @@
   },
   "dependencies": {
     "@syncfusion/ej2": "*",
+    "@syncfusion/ej2-docx-renderer": "*",
     "@syncfusion/ej2-documenteditor": "*",
     "@syncfusion/ej2-tailwind3-theme": "*"
   }

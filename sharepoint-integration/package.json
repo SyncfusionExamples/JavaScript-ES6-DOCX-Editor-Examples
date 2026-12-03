@@ -18,6 +18,7 @@
     "@microsoft/sp-office-ui-fabric-core": "1.23.2",
     "@microsoft/sp-property-pane": "1.23.2",
     "@microsoft/sp-webpart-base": "1.23.2",
+    "@syncfusion/ej2-docx-renderer": "*",
     "@syncfusion/ej2-documenteditor": "^34.2.8",
     "@syncfusion/ej2-tailwind3-theme": "^34.2.8",
     "gulp": "^5.0.1",
