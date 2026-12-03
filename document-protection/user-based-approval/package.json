@@ -33,6 +33,7 @@
     "webpack-stream": "^7.0.0"
   },
   "dependencies": {
+    "@syncfusion/ej2-docx-renderer": "*",
     "@syncfusion/ej2-documenteditor": "^35.1.46",
     "@syncfusion/ej2-tailwind3-theme": "^35.1.46"
   }
