@@ -1,25 +1,28 @@
-import { DocumentEditorContainer, Toolbar, Ribbon, WebMcpDocumentEditor } from '@syncfusion/ej2-documenteditor';
+import {
+    DocumentEditorContainer,
+    Ribbon
+} from '@syncfusion/ej2-documenteditor';
+import { WebMcp, DocumentEditorWebMcp } from '@syncfusion/ej2-webmcp';
 
-// Inject required modules
-DocumentEditorContainer.Inject(Toolbar, Ribbon, WebMcpDocumentEditor);
+WebMcp.Inject(DocumentEditorWebMcp);
+DocumentEditorContainer.Inject(Ribbon);
 
-// Initialize DocumentEditorContainer with WebMCP enabled
-let webMcpSettings: any = {
-        name: 'container'
-    };
-
-let container: DocumentEditorContainer = new DocumentEditorContainer({
-    height: '590px',
-    enableWebMcp: true,
-    webMcpSettings: webMcpSettings, // Enable WebMCP tools
-    toolbarMode: 'Ribbon'
+// Tools that change or export the document need user approval on browser WebMCP; without onApprove they are hidden.
+WebMcp.configure({
+  onApprove: (request) => window.confirm(`Allow the AI to run "${request.tool}"?`)
 });
 
-// Set service URL for document operations
-container.serviceUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
+const container: DocumentEditorContainer = new DocumentEditorContainer({
+    serviceUrl: 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/',
+    height: '590px',
+    enableToolbar: true,
+    toolbarMode: 'Ribbon',
+    created: () => {
+        container.documentEditor.documentName = 'WebMCP Tool Demo';
+        WebMcp.register(container.documentEditor, { name: 'container', allowRawDataRead: true, enabledTools: DocumentEditorWebMcp.catalog(container.documentEditor).map(t => t.name) });
+    }
+});
 
-// Append to container element
 container.appendTo('#container');
 
-// Update document title
 document.title = 'WebMCP Tool Demo - DocumentEditorContainer';
